@@ -1,0 +1,35 @@
+:root { --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --muted:#5b6478; --line:#dfe3ec; --brand:#2952cc;
+  --ok:#11734b; --okbg:#e5f6ee; --bad:#b42318; --badbg:#fdecea; --warn:#8a5a00; --warnbg:#fff4dc; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+.top { background:var(--brand); color:#fff; padding:18px 24px; }
+.top h1 { margin:0; font-size:1.35rem; }
+.sub { margin:4px 0 0; opacity:.85; font-size:.9rem; }
+.grid { display:grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1.2fr); gap:18px; padding:20px; max-width:1100px; margin:0 auto; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; min-width:0; }
+.card.wide { grid-column: 1 / -1; }
+h2 { margin:0 0 10px; font-size:1.05rem; }
+.room { margin:0 0 12px; color:var(--muted); }
+label { display:block; font-weight:600; margin:12px 0 4px; }
+label.check { font-weight:500; display:flex; gap:8px; align-items:center; }
+input[type=datetime-local], input[type=number] { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+button { margin-top:16px; width:100%; padding:11px; border:0; border-radius:8px; background:var(--brand); color:#fff; font:600 15px system-ui; cursor:pointer; }
+button.secondary { width:auto; padding:9px 16px; margin-top:4px; }
+.result { margin-top:16px; padding:12px 14px; border-radius:8px; border-left:5px solid; }
+.result p { margin:4px 0; }
+.result code { font-size:.8rem; color:var(--muted); }
+.result.ok { background:var(--okbg); border-color:var(--ok); } .result.ok strong { color:var(--ok); }
+.result.bad { background:var(--badbg); border-color:var(--bad); } .result.bad strong { color:var(--bad); }
+.result.warn { background:var(--warnbg); border-color:var(--warn); } .result.warn strong { color:var(--warn); }
+.tbl { width:100%; border-collapse:collapse; font-size:.88rem; }
+.tbl th, .tbl td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+.tbl th { background:#f0f3f9; }
+.scroll { overflow-x:auto; }
+.hint { color:var(--muted); font-size:.85rem; margin:8px 0; }
+.summary { font-weight:600; }
+.pass { color:var(--ok); font-weight:700; } .fail { color:var(--bad); font-weight:700; }
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; padding:12px; gap:12px; }
+  .top { padding:14px 16px; } .top h1 { font-size:1.1rem; }
+  .tbl { font-size:.8rem; }
+}
