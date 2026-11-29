@@ -1,0 +1,5 @@
+Local git history of the code-based project before publishing via GitHub web (git log --oneline --decorate):
+8dcbb2b (HEAD -> main) Clarify cases.js header comment
+eb454b2 Add README, low-code Rules.js copy, test and DAST evidence
+c69b1d1 Add empty favicon (removes 404 console error)
+eed1f75 (tag: v1.1.0) Practice 12: code-based Smart Campus availability checker v1.1.0 (validation / rules / UI separated, T1-T8)
