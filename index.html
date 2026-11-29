@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Smart Campus Room Availability Checker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Smart Campus Room Availability Checker</h1>
+      <p class="sub">Code-based track · HTML + JavaScript · engine <span id="version"></span> · fictional data only</p>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card" aria-labelledby="form-h">
+      <h2 id="form-h">Check availability</h2>
+      <p class="room" id="room-name"></p>
+      <form id="check-form" novalidate>
+        <label for="start">Start time (future)</label>
+        <input id="start" name="start" type="datetime-local" required>
+
+        <label for="duration">Duration (minutes, 1–120)</label>
+        <input id="duration" name="duration" type="number" inputmode="numeric" step="1" placeholder="e.g. 60">
+
+        <label class="check"><input id="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+
+        <button type="submit">Check availability</button>
+      </form>
+      <div id="result" class="result" role="status" aria-live="polite" hidden>
+        <strong id="result-title"></strong>
+        <p id="result-msg"></p>
+        <code id="result-code"></code>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="bk-h">
+      <h2 id="bk-h">Existing bookings (read-only)</h2>
+      <table class="tbl">
+        <thead><tr><th>ID</th><th>Date</th><th>Time</th><th>Title</th></tr></thead>
+        <tbody id="bookings"></tbody>
+      </table>
+      <p class="hint">Checks never modify this list (AC5).</p>
+    </section>
+
+    <section class="card wide" aria-labelledby="t-h">
+      <h2 id="t-h">Acceptance test panel (T1–T8)</h2>
+      <p class="hint">Runs the shared test inputs against the same engine with a fixed test clock.</p>
+      <button id="run-tests" type="button" class="secondary">Run T1–T8</button>
+      <p id="t-summary" class="summary"></p>
+      <div class="scroll"><table class="tbl" id="t-table" hidden>
+        <thead><tr><th>ID</th><th>Case</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </section>
+  </main>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
