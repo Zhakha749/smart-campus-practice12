@@ -1,0 +1,11 @@
+{
+ "xssStartResult": "available=false · reason=ERR_START_INVALID",
+ "xssExecuted": false,
+ "imgElementsInResult": 0,
+ "inlineScriptExecuted": false,
+ "cspViolationsLogged": 1,
+ "durationPayloadResult": "available=false · reason=ERR_DURATION_INVALID",
+ "hostsContacted": [
+  "localhost:8765"
+ ]
+}
